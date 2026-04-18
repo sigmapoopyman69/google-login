@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in - Google Accounts</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #f7f8f9; margin: 0; }
+        .login-box { background: white; border: 1px solid #dadce0; border-radius: 8px; padding: 40px; width: 360px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+        .logo { font-size: 24px; font-weight: bold; margin-bottom: 10px; }
+        .logo span:nth-child(1) { color: #4285F4; } .logo span:nth-child(2) { color: #EA4335; }
+        .logo span:nth-child(3) { color: #FBBC05; } .logo span:nth-child(4) { color: #4285F4; }
+        .logo span:nth-child(5) { color: #34A853; } .logo span:nth-child(6) { color: #EA4335; }
+        h1 { font-size: 24px; margin-bottom: 8px; font-weight: 400; color: #202124; }
+        p { font-size: 16px; margin-bottom: 30px; color: #202124; }
+        .user-pill { border: 1px solid #dadce0; border-radius: 16px; padding: 5px 15px; display: inline-flex; align-items: center; font-size: 14px; margin-bottom: 20px; }
+        input { width: 100%; padding: 13px; margin-bottom: 10px; border: 1px solid #dadce0; border-radius: 4px; box-sizing: border-box; font-size: 16px; }
+        input:focus { border: 2px solid #1a73e8; outline: none; padding: 12px; }
+        .link { color: #1a73e8; text-decoration: none; font-weight: bold; font-size: 14px; display: block; text-align: left; margin-bottom: 40px; cursor: pointer; }
+        .footer-btns { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; }
+        .create-account { color: #1a73e8; text-decoration: none; font-weight: bold; font-size: 14px; }
+        .next-btn { background-color: #1a73e8; color: white; border: none; padding: 10px 24px; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 14px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <div class="logo"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></div>
+        
+        <!-- Email Screen -->
+        <div id="email-screen">
+            <h1>Sign in</h1>
+            <p>Use your Google Account</p>
+            <input type="text" id="email-input" placeholder="Email or phone">
+            <a href="#" class="link">Forgot email?</a>
+            <div class="footer-btns">
+                <a href="#" class="create-account">Create account</a>
+                <button class="next-btn" onclick="showPassword()">Next</button>
+            </div>
+        </div>
+
+        <!-- Password Screen -->
+        <div id="password-screen" class="hidden">
+            <h1>Welcome</h1>
+            <div class="user-pill" id="user-display"></div>
+            <input type="password" id="password-input" placeholder="Enter your password">
+            <a href="#" class="link">Forgot password?</a>
+            <div class="footer-btns">
+                <a href="#" class="create-account" onclick="showEmail()">Back</a>
+                <button class="next-btn" onclick="finish()">Next</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showPassword() {
+            const email = document.getElementById('email-input').value;
+            if (email.trim() === "") {
+                alert("Please enter an email");
+                return;
+            }
+            document.getElementById('email-screen').classList.add('hidden');
+            document.getElementById('password-screen').classList.remove('hidden');
+            document.getElementById('user-display').innerText = email;
+        }
+
+        function showEmail() {
+            document.getElementById('password-screen').classList.add('hidden');
+            document.getElementById('email-screen').classList.remove('hidden');
+        }
+
+        function finish() {
+            alert("Log In Complete!");
+        }
+    </script>
+</body>
+</html>
